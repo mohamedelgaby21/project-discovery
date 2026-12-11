@@ -1,0 +1,606 @@
+{
+  "n_rallies": 61,
+  "class_counts": {
+    "winner": 31,
+    "forced_error": 10,
+    "unforced_error": 20
+  },
+  "per_match_counts": {
+    "F": {
+      "winner": 12,
+      "forced_error": 5,
+      "unforced_error": 10
+    },
+    "M": {
+      "winner": 19,
+      "forced_error": 5,
+      "unforced_error": 10
+    }
+  },
+  "boosting_model_used": "GradientBoosting (scikit-learn, stand-in for XGBoost)",
+  "n_features": 25,
+  "full_features": {
+    "F": {
+      "n_train": 34,
+      "n_test": 27,
+      "test_counts": {
+        "winner": 12,
+        "forced_error": 5,
+        "unforced_error": 10
+      },
+      "Dummy (most frequent)": {
+        "macro_f1": 0.20512820512820515,
+        "log_loss": 1.0668676267603006,
+        "precision": {
+          "winner": 0.4444444444444444,
+          "forced_error": 0.0,
+          "unforced_error": 0.0
+        },
+        "recall": {
+          "winner": 1.0,
+          "forced_error": 0.0,
+          "unforced_error": 0.0
+        },
+        "confusion": [
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ]
+        ],
+        "macro_f1_ci95": [
+          0.1372549019607843,
+          0.25757575757575757
+        ]
+      },
+      "Logistic regression": {
+        "macro_f1": 0.33619997706685006,
+        "log_loss": 1.297462422203009,
+        "precision": {
+          "winner": 0.42857142857142855,
+          "forced_error": 0.15384615384615385,
+          "unforced_error": 0.5714285714285714
+        },
+        "recall": {
+          "winner": 0.25,
+          "forced_error": 0.4,
+          "unforced_error": 0.4
+        },
+        "confusion": [
+          [
+            3,
+            7,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            4,
+            4
+          ]
+        ],
+        "macro_f1_ci95": [
+          0.15316882055852646,
+          0.5088537638831756
+        ]
+      },
+      "Random forest": {
+        "macro_f1": 0.4728234728234728,
+        "log_loss": 1.150760044635698,
+        "precision": {
+          "winner": 0.6,
+          "forced_error": 0.3076923076923077,
+          "unforced_error": 0.75
+        },
+        "recall": {
+          "winner": 0.5,
+          "forced_error": 0.8,
+          "unforced_error": 0.3
+        },
+        "confusion": [
+          [
+            6,
+            5,
+            1
+          ],
+          [
+            1,
+            4,
+            0
+          ],
+          [
+            3,
+            4,
+            3
+          ]
+        ],
+        "macro_f1_ci95": [
+          0.2578885989879823,
+          0.6603218694885361
+        ]
+      },
+      "GradientBoosting (scikit-learn, stand-in for XGBoost)": {
+        "macro_f1": 0.38679819753988554,
+        "log_loss": 1.5643512915939228,
+        "precision": {
+          "winner": 0.5454545454545454,
+          "forced_error": 0.25,
+          "unforced_error": 0.5
+        },
+        "recall": {
+          "winner": 0.5,
+          "forced_error": 0.6,
+          "unforced_error": 0.2
+        },
+        "confusion": [
+          [
+            6,
+            4,
+            2
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            3,
+            5,
+            2
+          ]
+        ],
+        "macro_f1_ci95": [
+          0.2058433070197776,
+          0.5472435897435896
+        ]
+      },
+      "Dummy (stratified random)": {
+        "macro_f1": 0.3238919021240884,
+        "log_loss": 1.0668676267603006
+      }
+    },
+    "M": {
+      "n_train": 27,
+      "n_test": 34,
+      "test_counts": {
+        "winner": 19,
+        "forced_error": 5,
+        "unforced_error": 10
+      },
+      "Dummy (most frequent)": {
+        "macro_f1": 0.23899371069182387,
+        "log_loss": 0.9932996060607122,
+        "precision": {
+          "winner": 0.5588235294117647,
+          "forced_error": 0.0,
+          "unforced_error": 0.0
+        },
+        "recall": {
+          "winner": 1.0,
+          "forced_error": 0.0,
+          "unforced_error": 0.0
+        },
+        "confusion": [
+          [
+            19,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ]
+        ],
+        "macro_f1_ci95": [
+          0.1843971631205674,
+          0.2824858757062147
+        ]
+      },
+      "Logistic regression": {
+        "macro_f1": 0.36080586080586086,
+        "log_loss": 1.2209823586367239,
+        "precision": {
+          "winner": 0.6875,
+          "forced_error": 0.2,
+          "unforced_error": 0.3333333333333333
+        },
+        "recall": {
+          "winner": 0.5789473684210527,
+          "forced_error": 0.6,
+          "unforced_error": 0.1
+        },
+        "confusion": [
+          [
+            11,
+            8,
+            0
+          ],
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            5,
+            4,
+            1
+          ]
+        ],
+        "macro_f1_ci95": [
+          0.21566448801742918,
+          0.5092622945295493
+        ]
+      },
+      "Random forest": {
+        "macro_f1": 0.4034858387799565,
+        "log_loss": 1.015749649874791,
+        "precision": {
+          "winner": 0.6666666666666666,
+          "forced_error": 0.25,
+          "unforced_error": 0.3333333333333333
+        },
+        "recall": {
+          "winner": 0.5263157894736842,
+          "forced_error": 0.2,
+          "unforced_error": 0.5
+        },
+        "confusion": [
+          [
+            10,
+            2,
+            7
+          ],
+          [
+            1,
+            1,
+            3
+          ],
+          [
+            4,
+            1,
+            5
+          ]
+        ],
+        "macro_f1_ci95": [
+          0.2431371237458194,
+          0.5818174603174603
+        ]
+      },
+      "GradientBoosting (scikit-learn, stand-in for XGBoost)": {
+        "macro_f1": 0.2641802641802642,
+        "log_loss": 2.0876328207243913,
+        "precision": {
+          "winner": 0.5714285714285714,
+          "forced_error": 0.0,
+          "unforced_error": 0.25
+        },
+        "recall": {
+          "winner": 0.42105263157894735,
+          "forced_error": 0.0,
+          "unforced_error": 0.4
+        },
+        "confusion": [
+          [
+            8,
+            3,
+            8
+          ],
+          [
+            1,
+            0,
+            4
+          ],
+          [
+            5,
+            1,
+            4
+          ]
+        ],
+        "macro_f1_ci95": [
+          0.15357434640522877,
+          0.3686868686868687
+        ]
+      },
+      "Dummy (stratified random)": {
+        "macro_f1": 0.32565920006099464,
+        "log_loss": 0.9932996060607122
+      }
+    }
+  },
+  "without_context_features": {
+    "F": {
+      "n_train": 34,
+      "n_test": 27,
+      "test_counts": {
+        "winner": 12,
+        "forced_error": 5,
+        "unforced_error": 10
+      },
+      "Dummy (most frequent)": {
+        "macro_f1": 0.20512820512820515,
+        "log_loss": 1.0668676267603006,
+        "precision": {
+          "winner": 0.4444444444444444,
+          "forced_error": 0.0,
+          "unforced_error": 0.0
+        },
+        "recall": {
+          "winner": 1.0,
+          "forced_error": 0.0,
+          "unforced_error": 0.0
+        },
+        "confusion": [
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ]
+        ]
+      },
+      "Logistic regression": {
+        "macro_f1": 0.24542124542124544,
+        "log_loss": 1.3234555475967567,
+        "precision": {
+          "winner": 0.5,
+          "forced_error": 0.19047619047619047,
+          "unforced_error": 0.5
+        },
+        "recall": {
+          "winner": 0.08333333333333333,
+          "forced_error": 0.8,
+          "unforced_error": 0.2
+        },
+        "confusion": [
+          [
+            1,
+            9,
+            2
+          ],
+          [
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            8,
+            2
+          ]
+        ]
+      },
+      "Random forest": {
+        "macro_f1": 0.3952015588844233,
+        "log_loss": 1.1709803630244064,
+        "precision": {
+          "winner": 0.5454545454545454,
+          "forced_error": 0.16666666666666666,
+          "unforced_error": 0.75
+        },
+        "recall": {
+          "winner": 0.5,
+          "forced_error": 0.4,
+          "unforced_error": 0.3
+        },
+        "confusion": [
+          [
+            6,
+            5,
+            1
+          ],
+          [
+            3,
+            2,
+            0
+          ],
+          [
+            2,
+            5,
+            3
+          ]
+        ]
+      },
+      "GradientBoosting (scikit-learn, stand-in for XGBoost)": {
+        "macro_f1": 0.5650793650793651,
+        "log_loss": 1.1757221519585883,
+        "precision": {
+          "winner": 0.5555555555555556,
+          "forced_error": 0.6,
+          "unforced_error": 0.75
+        },
+        "recall": {
+          "winner": 0.8333333333333334,
+          "forced_error": 0.6,
+          "unforced_error": 0.3
+        },
+        "confusion": [
+          [
+            10,
+            1,
+            1
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            6,
+            1,
+            3
+          ]
+        ]
+      },
+      "Dummy (stratified random)": {
+        "macro_f1": 0.3238919021240884,
+        "log_loss": 1.0668676267603006
+      }
+    },
+    "M": {
+      "n_train": 27,
+      "n_test": 34,
+      "test_counts": {
+        "winner": 19,
+        "forced_error": 5,
+        "unforced_error": 10
+      },
+      "Dummy (most frequent)": {
+        "macro_f1": 0.23899371069182387,
+        "log_loss": 0.9932996060607122,
+        "precision": {
+          "winner": 0.5588235294117647,
+          "forced_error": 0.0,
+          "unforced_error": 0.0
+        },
+        "recall": {
+          "winner": 1.0,
+          "forced_error": 0.0,
+          "unforced_error": 0.0
+        },
+        "confusion": [
+          [
+            19,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ]
+        ]
+      },
+      "Logistic regression": {
+        "macro_f1": 0.24440374440374438,
+        "log_loss": 1.2501291825973275,
+        "precision": {
+          "winner": 0.5555555555555556,
+          "forced_error": 0.13636363636363635,
+          "unforced_error": 0.3333333333333333
+        },
+        "recall": {
+          "winner": 0.2631578947368421,
+          "forced_error": 0.6,
+          "unforced_error": 0.1
+        },
+        "confusion": [
+          [
+            5,
+            13,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            3,
+            6,
+            1
+          ]
+        ]
+      },
+      "Random forest": {
+        "macro_f1": 0.41148325358851673,
+        "log_loss": 2.236481166394691,
+        "precision": {
+          "winner": 0.631578947368421,
+          "forced_error": 0.16666666666666666,
+          "unforced_error": 0.4444444444444444
+        },
+        "recall": {
+          "winner": 0.631578947368421,
+          "forced_error": 0.2,
+          "unforced_error": 0.4
+        },
+        "confusion": [
+          [
+            12,
+            3,
+            4
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            2,
+            4
+          ]
+        ]
+      },
+      "GradientBoosting (scikit-learn, stand-in for XGBoost)": {
+        "macro_f1": 0.3588042588042588,
+        "log_loss": 2.4268600459928664,
+        "precision": {
+          "winner": 0.6111111111111112,
+          "forced_error": 0.16666666666666666,
+          "unforced_error": 0.3
+        },
+        "recall": {
+          "winner": 0.5789473684210527,
+          "forced_error": 0.2,
+          "unforced_error": 0.3
+        },
+        "confusion": [
+          [
+            11,
+            3,
+            5
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            5,
+            2,
+            3
+          ]
+        ]
+      },
+      "Dummy (stratified random)": {
+        "macro_f1": 0.32565920006099464,
+        "log_loss": 0.9932996060607122
+      }
+    }
+  }
+}
