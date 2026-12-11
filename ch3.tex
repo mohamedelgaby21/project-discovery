@@ -1,0 +1,232 @@
+\section{Research approach}
+This project follows design science research with a quantitative experimental evaluation and a small usability study. Design science fits because the main output is an artefact: Masar, a multi-sport professional network, with an AI layer that adds performance evidence and explained matching. The work follows the six activities of Peffers et al.~\cite{k25}: identify the problem, define objectives, design and develop, demonstrate, evaluate, communicate.
+
+The data are mixed. \textbf{Secondary data} are the published literature and the public PadelTracker100 annotations. \textbf{Primary data} are the rally labels the author annotates from match video, usability results from a small group of sports users, and the platform's own test results. The analysis is mainly quantitative (classification metrics, ranking metrics, test results) with a short qualitative part (usability comments).
+
+The central research question is: can AI-derived sports performance information improve talent discovery, partner discovery and professional matching in a multi-sport platform? Padel is the proof-of-concept sport. The question is split into the objectives in Table 3.1, and each objective has a method, data and a measure.
+
+\begin{small}
+\begin{longtable}{p{0.279\textwidth}p{0.233\textwidth}p{0.186\textwidth}p{0.233\textwidth}}
+\caption{Objectives, methods, data and measures}\\
+\toprule
+\textbf{Objective} & \textbf{Method} & \textbf{Data} & \textbf{Measure} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Objective} & \textbf{Method} & \textbf{Data} & \textbf{Measure} \\
+\midrule
+\endhead
+O1: Design and build the Masar platform (one account, many sport and role profiles, individuals and organizations, Explore, Opportunities, messaging) in English and Arabic & Design science with iterative development & Requirements from the product specification; wireframes & Functional tests passed; every core flow works end to end \\
+O2: Check that the platform is usable for sports users & Task-based usability test with a System Usability Scale (SUS) questionnaire & 8 to 10 participants (players, coaches, scouts or organization staff) & SUS score; task completion rate; time on task \\
+O3: Test whether padel rally outcomes can be classified from structured features & Experiment 1: controlled feasibility study with leave-one-match-out evaluation & PadelTracker100 video and annotations; the author's rally labels & Macro-F1, per-class precision and recall, log loss, against baselines \\
+O4: Build explained matching for discovery (players, coaches, partners) using profile information and, where available, AI-assessed evidence & A hybrid matching pipeline (filters, scored fields, text similarity, AI-assessed evidence) compared with filter-only search & Seeded profiles covering Football, Basketball and Padel & Precision at k and nDCG against the filter-only baseline; every result carries its reasons \\
+O5: Build an automatic pipeline from padel match video to per-player counts of winners, forced errors and unforced errors & Experiment 2: a staged pipeline (detection and tracking, rally cutting, shot classification) joined to the Experiment 1 classifier, tested stage by stage and end to end & Match video from PadelTracker100, its shot labels, and the author's rally labels as the reference & Detection coverage, rally-cut precision and recall, shot macro-F1, and end-to-end agreement with the author's labels \\
+\bottomrule
+\end{longtable}
+\end{small}
+\section{Candidate methods}
+The AI contribution rests on one hard question: how to classify how a padel rally ended (winner, forced error, unforced error). Three realistic methods were compared against five criteria: fit to the question, evidence in the literature, data needed, feasibility before April 2027, and ethics. Machine learning on structured features is the only option that meets all five today.
+
+\begin{small}
+\begin{longtable}{p{0.158\textwidth}p{0.186\textwidth}p{0.186\textwidth}p{0.186\textwidth}p{0.214\textwidth}}
+\caption{Candidate methods for rally outcome classification}\\
+\toprule
+\textbf{Option} & \textbf{Fits the question?} & \textbf{Literature} & \textbf{Data and effort} & \textbf{Suitability} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Option} & \textbf{Fits the question?} & \textbf{Literature} & \textbf{Data and effort} & \textbf{Suitability} \\
+\midrule
+\endhead
+Rule-based thresholds on tracked positions and timing (for example, whether the player reached the ball in time) & Partly: can separate forced from unforced errors, but cannot learn the winner class & Described in patent documents, which give no accuracy figures & Needs reliable ball and player tracking and hand-set thresholds: high effort & Low for Experiment 1; kept as a feature idea \\
+Classical machine learning on structured rally features (logistic regression, random forest, XGBoost) & Yes: handles all three classes and gives uncertainty & The AO to AI winning solution~\cite{mlakar} used gradient-boosted trees on tracking features ~\cite{mlakar}; Kumari~\cite{kumari} found a random forest strongest on tabular tennis shot data, 71.48\% against a 28.60\% baseline & A small labelled set made by the author: low to medium effort & High: chosen \\
+End-to-end deep learning on raw video & In principle, but not with a small dataset & Tennis event detection \cite{k18} reports an event F1 of 40.3, so the task is still hard & Many labelled clips and GPU time: high effort & Low for now, because there is too little labelled video; Experiment 2 uses a staged pipeline instead (section 3.3) \\
+\bottomrule
+\end{longtable}
+\end{small}
+The first row rests on patents, so it supports an idea for a feature and not a performance claim.
+
+\section{Chosen methods}
+\subsection{Platform (O1, O2)}
+The platform is built iteratively and evaluated with a usability test. Iterative development was chosen over waterfall because the screens, flows and sport-specific profile fields will change after early feedback, and each iteration produces a working version that can be tested. The main limitation is that a prototype can quietly become the final system without proper testing. This is mitigated by a test plan for every core flow and by a usability test at the end, whose results are reported as they are.
+
+The architecture keeps one account with many sport and role profiles, treats individuals and organizations as different entities, and keeps sport-specific fields separate from shared ones, so that a new sport can be added without rebuilding the application. English and Arabic (right-to-left) are supported from the first design.
+
+The platform serves four groups, and each has its own core flows that are built and tested.
+
+\begin{itemize}
+\item \textbf{Players and coaches} build a sport and role profile (a coach profile works like a professional CV), browse Explore, save opportunities, apply or express interest, and follow the state of each application.
+\item \textbf{Scouts} discover players with sport-specific filters, inspect profiles and media, save talent into collections and shortlists, and message. Scouts do not publish opportunities or review applications by default, because these are organization capabilities.
+\item \textbf{Organizations (academies, clubs, sports organizations)} have one identity that can cover several sports or departments. They present facilities and coaching staff, discover players and coaches, publish opportunities, and review applicants.
+\item \textbf{Opportunities} form their own area, separate from Explore, which is for finding people and organizations. They cover player trials, player recruitment, coaching jobs, tournaments, tournament partner searches, training opportunities and team opportunities. Different types do not behave identically, so each type has its own fields and application steps.
+\end{itemize}
+
+\subsection{Experiment 1: padel rally outcome classification (O3)}
+Four classifiers are trained on the same structured features and compared: a dummy baseline, logistic regression, random forest and XGBoost. Each assigns a finished rally to winner, forced error or unforced error. This is retrospective classification of a rally that has already ended, not prediction of a future rally. Forced Errors Generated is not a class of its own: it is counted afterwards from the opponent's forced errors.
+
+The method fits because the question is whether the outcome can be learned from the features at all, so it must work on a small labelled set, handle three classes and be explainable. Linear and tree models give coefficients and feature importance, which a deep network on raw video cannot give with this amount of data. Four models are compared instead of one because the study is about feasibility: if XGBoost beats the dummy baseline but logistic regression does not, the signal is weak. Support comes from the AO to AI solution~\cite{mlakar} and from Kumari~\cite{kumari}, and from Tan et al.~\cite{tan}, who reviewed 105 racket-sport studies and found that only 10.5\% used context such as match conditions. That finding supports including the previous shot and the final hitter as features, because forced and unforced errors are defined by context \cite{k16}.
+
+The limitations are a small sample and a subjective label. The labelled data cover roughly the first 20,100 frames of two professional matches, so leave-one-match-out evaluation has two folds and the results will vary. This is handled by reporting each fold separately, giving confidence intervals from resampling, and describing the study as a feasibility test, not a general claim. The forced/unforced judgement is handled with a written checklist, a confidence score on every label, and a second annotator on a subset of rallies.
+
+\subsection{AI-assisted matching (O4)}
+Matching has two jobs: find the right players, coaches, organizations or partners for a search, and explain why each one is recommended. Five approaches were considered.
+
+\begin{itemize}
+\item \textbf{Filters only.} Exact, but it cannot rank or handle requests such as "close to my level". It is the baseline.
+\item \textbf{Hand-weighted score on structured fields.} Transparent and works without any usage data, but the weights are a matter of judgement.
+\item \textbf{Learned ranking from user behaviour.} Strongest in principle, but it needs clicks, applications and accepted invitations. The platform has none, so it is not feasible.
+\item \textbf{Text similarity with a pretrained multilingual sentence model.} Handles free text in Arabic and English without training, but cannot enforce hard limits such as age or playing side, and is harder to explain.
+\item \textbf{Language-model query parsing.} Turns a sentence such as "left-footed winger under 21 in Cairo available for trials" into structured filters. This suits natural-language discovery.
+\end{itemize}
+
+The chosen design is a hybrid pipeline in four steps, with normal search always available.
+
+\begin{enumerate}
+\item \textbf{Hard constraints} (sport, role, age category, location, availability) remove people who cannot fit.
+\item \textbf{Scored fields} that belong to the sport rank the rest. Padel uses preferred side, dominant hand, level, tournament experience and availability, so that a partner search works without any scout workflow. Football uses position, preferred foot and age category. Basketball uses position, shooting hand and level. The sports are not forced into one workflow.
+\item \textbf{Text similarity} between the search text and the profile text adds a small semantic signal, using a pretrained model with no training.
+\item \textbf{AI-assessed evidence}, such as a padel rally outcome profile, is added as one more factor when it exists, shown with its confidence.
+\end{enumerate}
+
+Every result lists what contributed, for example "preferred side matches, level within one band, available for the tournament, 3 AI-assessed rallies". This follows the requirement that recommendations are explained and not shown as a single unexplained score.
+
+The same pipeline serves the other sides of the platform. It ranks opportunities for a player or coach by sport, role, level, location and availability, and it ranks applicants for an organization that has published an opportunity. A scout's search uses the player-side fields of the sport being scouted.
+
+This design was chosen for three reasons: there is no interaction data to train a ranker on, users must see why someone is recommended, and profiles contain free text in two languages. Weights start from hand-set values and are then adjusted by a small grid search on relevance judgements made by two independent raters (players or coaches) who are not told which system produced each list. The adjusted weights are tested on searches that were not used for adjusting, and if they do not beat the hand-set weights, the hand-set weights are kept.
+
+There are two limits. First, the profiles are synthetic, built by the author for Football, Basketball and Padel, and the AI-assessed evidence on them is simulated, apart from what Experiment 1 can produce from two real matches. The results therefore show whether the pipeline uses evidence correctly and whether explained matching beats plain filters, not how it would perform with real users. Second, the author builds the profiles and designs the searches, which risks a result that suits the system. This is reduced by using independent raters, writing the searches before the system is run, and reporting every search.
+
+A stretch feature is natural-language discovery: a language model converts a written search into structured filters, which then go through the same pipeline. It is evaluated on 30 written searches by exact match of the extracted fields. It supports normal search and does not replace it, and the platform is not built around a chatbot.
+
+\subsection{Experiment 2: video to counts pipeline (O5)}
+Experiment 2 turns an uploaded padel match into per-player counts of winners, forced errors and unforced errors, so that a user does not have to enter anything by hand. It is a pipeline of six stages. Each stage uses the simplest method that can work and is measured on its own.
+
+\begin{enumerate}
+\item \textbf{Detection.} A pretrained object detector finds the ball and the players in each frame. Pretrained models are used because training a detector needs far more labelled video than this project has.
+\item \textbf{Tracking.} Players are followed across frames and assigned to a team by their side of the net, so that each shot can be linked to one player.
+\item \textbf{Rally cutting.} Rules on the ball track and player positions (a serve, then a ball that stops or leaves play) cut the match into rallies.
+\item \textbf{Shot classification.} A classifier trained on the shot labels in PadelTracker100, using ball and pose features, names each shot (serve, groundstroke, volley, lob, overhead) and the player who hit it.
+\item \textbf{Outcome.} The shot sequence of each rally becomes the Experiment 1 features, and the Experiment 1 model labels the rally.
+\item \textbf{Counts.} The labels are added up per player and shown in the app as AI assessed, with a confidence value.
+\end{enumerate}
+
+A staged pipeline was chosen over end-to-end deep learning on raw video (Table 3.2) because only two labelled matches exist, tennis event detection from video still reports an event F1 of 40.3 \cite{k18}, and separate stages show where the pipeline fails. Errors build up across stages: if each of four stages were right 80\% of the time, the whole chain would be right about 41\% of the time, so the end-to-end result is expected to be lower than any single stage.
+
+The limits are that the same two matches are used for training and testing, that the camera angle and conditions are those of two professional matches, and that the shot classifier is trained on clean annotations but fed detected inputs at test time. The pipeline is therefore described as a proof of concept for a fixed camera with the full court visible. Results are reported as a score for each stage, not as a claim that the app can analyse any video, and the dissertation names the weakest stage and what would improve it.
+
+\section{Tools, data and process}
+\subsection{Data}
+The padel data come from PadelTracker100: two 2022 World Padel Tour finals, one men's and one women's, recorded at 30 fps, with annotations released under CC BY 4.0. Shot labels exist only for roughly the first 20,100 frames of each match, so every rally in this study comes from the opening part of a match. Gaps found when inspecting the files: the men's file has 65 missing frames (325 to 389), the ball is annotated in about 90\% of frames inside the labelled window, the pose data hold four players per frame without a persistent identity, and the files contain no court-position or homography data.
+
+Candidate rallies were selected automatically from the shot labels: 69 in total, 31 in one match and 38 in the other. Annotation is complete for all 69 candidates. Two rallies were excluded because the video was incomplete, and six were marked \texttt{unclear} (including rallies where the ball touched the opponent), leaving 61 labelled rallies: 31 winners, 10 forced errors and 20 unforced errors (women's match 12/5/10, men's match 19/5/10). The forced-error class is therefore small. Matching is tested on a set of seeded profiles for Football, Basketball and Padel, built by the author and clearly described as synthetic. Usability testing produces SUS scores and task records from 8 to 10 participants.
+
+\subsection{Annotation protocol}
+Outcome definitions follow Conde-Ripoll et al.~\cite{k16}. The final hitter is the team that played the last stroke.
+
+\begin{itemize}
+\item \textbf{Winner:} the last stroke wins the point and the opponent never touches the ball.
+\item \textbf{Forced error:} the final hitter loses the point by hitting out, into the net, or committing a wall fault, after a poor position caused by the opponent's previous shot.
+\item \textbf{Unforced error:} the same loss of point, but with good space and time.
+\item \textbf{Forced or unforced decision:} a checklist of cues is applied. Two or more cues mean forced, none means unforced, and a single cue is decided by impression with the label confidence set to 1.
+\item \textbf{Excluded:} rallies where the ball hits the opponent or their racket by accident (\texttt{hit\_by\_ball}) and rallies whose outcome cannot be judged (\texttt{unclear}).
+\end{itemize}
+
+Shots are labelled before the outcome of each rally, using six classes (serve, groundstroke, volley, lob, overhead, other), overhead subtypes (bandeja, vibora, smash, bajada) and an after-the-wall flag. A second annotator labels 20 to 25 rallies so that agreement can be measured.
+
+\subsection{Features (version 1)}
+Features use only information available before the point ends: class and subtype of the final shot, whether it came after the wall, the classes of the previous two shots, the side of the final hitter (near or far), the number of labelled shots, and the rally duration. The field \texttt{point\_end\_reason} is excluded because it nearly spells out the label, which would be data leakage. Version 2 may add court-position features from the PadelTracker100 pose and ball data, such as the time available to reach the ball, if time allows.
+
+\subsection{Tools and process}
+The AI work uses Python with pandas, scikit-learn and XGBoost for the classifiers, and PyTorch and OpenCV with pretrained detection and pose models for the video pipeline. Rally clips are cut with ffmpeg and labels are entered in an Excel workbook with drop-down lists and automatic consistency columns. The platform is a mobile application with a backend and a database, and architecture decisions are recorded in the repository. All code, data versions and decision notes are kept under version control on GitHub (evidence in Appendix B).
+
+Work is organised in iterations of annotating, building, testing and reviewing. The order follows the project priorities: research definition and architecture first, then the padel proof of concept, then matching, then integration, evaluation and polish, and finally the dissertation. The padel experiment is not allowed to push the platform out of the schedule, and a second AI sport is not started unless everything else is complete.
+
+\section{Evaluation plan}
+Every objective has a metric, a baseline and a success criterion, which are fixed before results are seen (Table 3.3).
+
+\textbf{Evaluation protocol for Experiment 1.} Models are evaluated with leave-one-match-out: train on one match, test on the other, and swap. Rallies are never split at random, because rallies from one match share players, tactics and conditions, and a random split would overstate performance. Hyperparameters are tuned only inside the training match, using blocks of consecutive rallies, and never on the test match. Within each test match, 95\% confidence intervals come from resampling rallies. Accuracy is not the main metric, because the classes are unevenly sized and accuracy can look high while one class is never predicted. Macro-F1 gives every class equal weight.
+
+\begin{small}
+\begin{longtable}{p{0.158\textwidth}p{0.186\textwidth}p{0.186\textwidth}p{0.186\textwidth}p{0.214\textwidth}}
+\caption{Evaluation plan}\\
+\toprule
+\textbf{Objective} & \textbf{Evaluation activity} & \textbf{Metric} & \textbf{Baseline} & \textbf{Success criterion} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Objective} & \textbf{Evaluation activity} & \textbf{Metric} & \textbf{Baseline} & \textbf{Success criterion} \\
+\midrule
+\endhead
+O1 Platform & Functional tests of every core flow: profiles and sport/role switching, Explore, scout shortlists, organization profiles, publishing an opportunity, applying and application states, messaging, English and Arabic & Test cases passed & None & All core test cases pass \\
+O2 Usability & Task-based test with 8 to 10 participants covering players, coaches, scouts and organization staff, followed by the SUS questionnaire. Each role gets its own tasks: for example, a scout shortlists a player, an academy publishes a trial and reviews an applicant, a player applies to an opportunity & SUS score; completion rate; time on task & SUS 68, the commonly cited average & SUS of 68 or higher and every core task completed by most participants \\
+O3 Outcome classification & Train and test the three models with leave-one-match-out & Macro-F1, per-class precision and recall, confusion matrix, log loss & Two dummy classifiers: most frequent class and stratified random & At least one model has higher macro-F1 than both dummies in both folds, and lower log loss than the dummy \\
+O3 Context features & Remove the previous-shot and final-hitter features and retrain & Change in macro-F1 & The full feature set & Change reported with its interval (descriptive) \\
+O3 Label reliability & A second annotator labels 20 to 25 rallies & Cohen's kappa & Chance agreement & Kappa of 0.6 or higher; a lower value is reported as a limitation \\
+O4 Matching & Run fixed searches on the seeded profiles; relevance defined by written criteria before testing & Precision at 5, nDCG at 5, share of results with a stated reason & Filter-only search & Higher precision at 5 and nDCG at 5 than the baseline, and a stated reason on every result \\
+O5 Raw video pilot & Score each stage against the PadelTracker100 annotations and the author's labels, then run the full pipeline under leave-one-match-out & Share of frames with ball and players found; rally-cut precision and recall; shot macro-F1; end-to-end macro-F1 and error in each player's counts & Dummy classifiers, and Experiment 1 run on hand-made features (the upper bound) & Every stage reported with its own score and the end-to-end result reported as it is; no fixed threshold, because this is a proof of concept \\
+\bottomrule
+\end{longtable}
+\end{small}
+AI outputs are shown to users as "AI assessed", with a confidence value where it is meaningful, and are never described as verified.
+
+\textbf{Evaluation protocol for the video pipeline (O5).} Each stage is scored on its own against the PadelTracker100 annotations: detection coverage on the labelled frames, rally-cut precision and recall against the rallies selected from the shot labels, and macro-F1 for the shot classes. The shot classifier is trained on one match and tested on the other, as in Experiment 1. The full pipeline is then run on the match video under the same leave-one-match-out rule, and its rally labels are compared with the author's labels to give the end-to-end macro-F1 and the error in each player's counts. Comparing the result with Experiment 1 on hand-made features shows how much the video stages cost. Only the labelled opening of each match can be scored, so the results describe that part of a match.
+
+\textbf{Evaluation protocol for matching (O4).} Twenty searches are written before the system is run: ten for Padel (partner, coach and player searches) and ten for Football and Basketball. Three systems return a top-five list for each search: filter-only search, the pipeline without AI-assessed evidence, and the full pipeline. Two independent raters score each result from 0 (not relevant) to 2 (highly relevant) without knowing which system produced it, and their agreement is reported. Precision at 5 and nDCG at 5 are compared across the three systems. The comparison between the second and third systems is the one that speaks to the research question, with the limit that the evidence on the seeded profiles is simulated. The natural-language stretch is scored separately by exact match on 30 written searches.
+
+
+\subsection{Pilot run of Experiment 1 (exploratory)}
+A first run of Experiment 1 was carried out on the 61 labelled rallies with the settings fixed in advance (no tuning, which is a deviation from the plan above; the gradient-boosting model is the scikit-learn implementation because XGBoost could not be installed in the working environment). Table~\ref{tab:pilot} gives macro-F1 for each test match. The three-class task does \emph{not} meet the success criterion above: random forest beats both dummy baselines on macro-F1 in both folds, but its log loss is higher than the dummy's (1.151 against 1.067 on the women's match; 1.016 against 0.993 on the men's match), and forced-error precision is only 0.15 to 0.31. The result is therefore reported as inconclusive for three classes, not as a success.
+
+\begin{table}[h]
+\centering\small
+\caption{Pilot macro-F1 by test match (train on the other match). Exploratory; one annotator; 61 rallies.}\label{tab:pilot}
+\begin{tabular}{lcc}
+\toprule
+Model & Test: women's match & Test: men's match \\
+\midrule
+Dummy, most frequent class & 0.205 & 0.239 \\
+Dummy, stratified random (mean of 500 seeds) & 0.324 & 0.326 \\
+Logistic regression & 0.336 & 0.361 \\
+Random forest & 0.473 & 0.403 \\
+Gradient boosting (scikit-learn) & 0.387 & 0.264 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because the forced/unforced split is the weak point, a two-class variant (winner against error) was run afterwards as an \emph{exploratory fallback}, chosen after seeing the three-class result. With the same random forest, it passes the full criterion (macro-F1 above both dummies and lower log loss than the dummy). The three-class task remains the primary target; the two-class result is reported only as a fallback, and the number of forced errors is the main reason a larger or third match is the most useful next step. With two matches and one annotator, none of these figures supports a general claim.
+
+\section{Ethical, legal, social and professional issues}
+\textbf{Ethical.} Experiment 1 recruits no participants and uses a published research dataset of professional matches. The usability study (O2) involves people, so ethics approval is obtained before any participant is recruited. Participants receive an information sheet, give informed consent, take part anonymously, and may withdraw at any time. Only task results and questionnaire answers are stored, with no names.
+
+\textbf{Legal.} The PadelTracker100 annotations are released under CC BY 4.0 and are cited as required. That licence covers the annotations; the underlying World Padel Tour broadcast video is used only for research and annotation and is not redistributed. Personal data of real users of the platform follow Egypt's Personal Data Protection Law (Law 151 of 2020)~\cite{law151}, and any pretrained model or library with a restrictive licence (for example YOLO under the AGPL) is declared in the report.
+
+\textbf{Social.} The padel sample is two elite matches, one men's and one women's, labelled by one annotator, so the results do not apply to amateur players or other courts. The seeded matching profiles are synthetic and may not reflect real users. If the platform ranks or recommends people using AI-derived information, a wrong label could affect a player's opportunities. For this reason results are shown as "AI assessed" with a confidence value, recommendations come with reasons, and the platform keeps normal search available so no one depends on an AI score alone. English and Arabic are supported so that the platform does not exclude Arabic-speaking users.
+
+\textbf{Professional.} The project follows the BCS Code of Conduct~\cite{bcs}: results are reported honestly, including weak or negative ones, no novelty is claimed without evidence, and the use of AI tools in the project is declared.
+
+\section{Risks}
+The two largest risks are too little labelled padel data and too little time for everything the project promises. Each risk below has a fallback that can actually be carried out.
+
+\begin{small}
+\begin{longtable}{p{0.279\textwidth}p{0.233\textwidth}p{0.186\textwidth}p{0.233\textwidth}}
+\caption{Risk register}\\
+\toprule
+\textbf{Risk} & \textbf{Likelihood} & \textbf{Impact} & \textbf{Mitigation} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Risk} & \textbf{Likelihood} & \textbf{Impact} & \textbf{Mitigation} \\
+\midrule
+\endhead
+Too few valid labelled rallies (61 usable from 69 candidates; only 10 forced errors) & High & High & Present Experiment 1 as a feasibility study only, use resampled confidence intervals, and label more rallies (ideally a third match, chosen without looking at outcomes) if time allows \\
+One outcome class is rare, so macro-F1 is unstable & Medium & Medium & Report per-class results and the confusion matrix; fall back to two classes (winner and error) if forced and unforced errors are too few to separate \\
+Labels are subjective, especially forced against unforced & High & High & Written cue checklist, a confidence score on every rally, a second annotator on 20 to 25 rallies, and kappa reported \\
+Only two matches, so leave-one-match-out has two folds & Certain & Medium & Report each fold separately and state that the results do not generalise \\
+The platform takes longer to build than planned & Medium & High & Build core flows first (profiles, Explore, Opportunities, messaging), keep optional features such as natural-language search as stretch items \\
+The video pipeline is not accurate enough: errors build up across stages, and the shot classifier is trained on clean annotations but fed detected inputs & High & High & Build and score the stages in order so that a weak later stage does not hide the earlier ones, and report every score honestly; if the full chain is too weak, the app shows results from the annotated data and the dissertation reports where the pipeline fails \\
+Ethics approval for the usability study is delayed & Medium & Medium & Apply early and build with the rest of the work meanwhile; if approval does not arrive, report functional testing only \\
+Too few usability participants & Low & Medium & Recruit early from players and coaches; a smaller group is reported as such \\
+Rights to use the match video are restricted & Medium & Medium & Use the video only for research and annotation, never redistribute it, and cite the CC BY 4.0 annotations as required \\
+\bottomrule
+\end{longtable}
+\end{small}

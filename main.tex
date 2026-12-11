@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{calc,array,booktabs,longtable,caption,xcolor,graphicx,enumitem}
+\usepackage{cite}
+\usepackage{pgfgantt}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}\onehalfspacing
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
+% ---- student details (fill in) ----
+\newcommand{\studentname}{\todo{FULL NAME}}
+\newcommand{\studentid}{\todo{STUDENT ID}}
+\newcommand{\supervisor}{\todo{SUPERVISOR}}
+\newcommand{\ethicsno}{\todo{ETHICS APPLICATION NUMBER}}
+\newcommand{\repourl}{\todo{GITHUB URL}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\bibname}{References}
+\begin{document}
+\begin{titlepage}
+\begin{center}
+{\large Coventry University \\ KH6002CMD Project Discovery}\\[2cm]
+{\Huge\bfseries Masar}\\[0.4cm]
+{\Large A multi-sport professional network with an AI evidence layer, with padel as the proof of concept}\\[1.2cm]
+{\Large Full Project Proposal Portfolio}\\[1.5cm]
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{ll}
+\toprule
+Student name & \studentname \\
+Student ID & \studentid \\
+Programme & Computer Science \\
+Supervisor & \supervisor \\
+Ethics application number & \ethicsno \\
+Submission date & 12 December 2026 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{titlepage}
+
+\chapter*{Declarations}
+\addcontentsline{toc}{chapter}{Declarations}
+\textbf{Declaration of originality.} I declare that this work is my own, except where sources are cited, and that it has not been submitted for any other assessment.
+
+\textbf{Statement of copyright.} The copyright of this portfolio belongs to the author. Third-party material (figures, data and quotations) is used with acknowledgement. The PadelTracker100 annotations used in this project are released under CC BY 4.0 and are cited.
+
+\textbf{Statement of ethical engagement.} I have considered the ethical implications of this project. The ethics application number is \ethicsno. No participant is recruited before approval is granted.
+
+\vspace{1cm}
+Signed (electronic): \studentname \hfill Date: 12 December 2026
+
+\tableofcontents
+
+\chapter{Project Proposal}
+\input{ch1}
+\chapter{Literature Review}
+\input{ch2}
+\chapter{Methodology}
+\input{ch3}
+
+\chapter*{Use of Generative AI}
+\addcontentsline{toc}{chapter}{Use of Generative AI}
+Generative AI supported this work and did not replace the author's judgement. Every cited source was read by the author, and all labels were made by the author.
+
+\begin{small}
+\begin{longtable}{p{0.15\textwidth}p{0.2\textwidth}p{0.27\textwidth}p{0.28\textwidth}}
+\caption*{Table: Use of Generative AI tools}\\
+\toprule
+\textbf{Tool} & \textbf{Stage} & \textbf{How it was used} & \textbf{How the output was checked} \\
+\midrule
+\endhead
+Claude (Anthropic) & Understanding & Explained concepts (macro-F1, log loss, SUS, leakage, pipeline stages) in simple language & Checked against the cited papers and the data \\
+Claude (Anthropic) & Methodology and planning & Helped draft and restructure the methodology, evaluation plan, risk register and slides from the author's decisions & Author read every sentence, corrected claims and removed anything unsupported \\
+Claude (Anthropic) & Data and code & Wrote the Excel annotation workbook and the Python script for Experiment 1 (scikit-learn) & Author annotated all rallies; results re-run and inspected; a bug was found and fixed; deviations (gradient boosting stand-in, no tuning) are declared in Section 3.5 \\
+Claude (Anthropic) & Formatting & Converted drafts to \LaTeX{} and built the Gantt chart & Compiled PDF checked page by page; citations checked against the bibliography \\
+\todo{AUTHOR TO CONFIRM: tools used for literature search and drafting Chapter 2} & Searching and writing & \todo{describe, or delete this row} & \todo{describe how each paper was read and checked} \\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\bibliographystyle{ieeetr}
+\addcontentsline{toc}{chapter}{References}
+\bibliography{references}
+
+\appendix
+\chapter{Project Plan (Gantt Chart)}
+\begin{center}
+\begin{ganttchart}[
+ hgrid, vgrid={*{6}{draw=none},dotted}, x unit=1.35cm, y unit title=0.6cm, y unit chart=0.75cm,
+ title height=1, bar/.append style={fill=blue!60!black}, bar label font=\footnotesize,
+ group/.append style={fill=blue!60!black}]{1}{6}
+\gantttitle{Nov}{1}\gantttitle{Dec}{1}\gantttitle{Jan}{1}\gantttitle{Feb}{1}\gantttitle{Mar}{1}\gantttitle{Apr}{1}\\
+\ganttbar{Research definition and portfolio}{1}{2}\\
+\ganttbar{Padel labelling and Experiment 1}{1}{3}\\
+\ganttbar{Ethics application}{2}{2}\\
+\ganttbar{Platform architecture and core flows}{2}{4}\\
+\ganttbar{Explained matching}{3}{4}\\
+\ganttbar{Video pipeline (detection, rallies, shots)}{2}{4}\\
+\ganttbar{Pipeline in the app and end-to-end test}{4}{5}\\
+\ganttbar{Evaluation: usability and matching}{4}{5}\\
+\ganttbar{Dissertation writing}{3}{6}
+\end{ganttchart}
+\end{center}
+Draft plan, November 2026 to April 2027. If time runs short, the end-to-end test is reported stage by stage.
+
+\chapter{GitHub Repository and Commit Evidence}
+Repository: \repourl\\[4pt]
+\todo{Insert screenshot of commit history here. Code itself is not included in this report.}
+
+\chapter{Ethics Application Confirmation}
+Application number: \ethicsno\\
+Status: \todo{status, e.g. submitted / approved}\\[4pt]
+\todo{Insert ethics confirmation screenshot here.}
+\end{document}

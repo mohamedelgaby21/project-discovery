@@ -1,0 +1,44 @@
+\section{Background and context}
+Sports opportunities and professional identities are fragmented. In markets such as Egypt, players, coaches and organisations often rely on Facebook groups, WhatsApp groups, personal contacts and separate single-sport apps, and no single professional identity follows a person across their sports career. Masar is a professional network for the sports industry, sometimes described as ``LinkedIn for sports'' but designed around sport: one account holds several sport and role profiles (for example Padel player and Football coach), individuals and organisations are separate kinds of entity, people discover each other in an Explore area, and organisations publish opportunities in a separate Opportunities area. The first sports are Football, Basketball and Padel, and the design allows more to be added.
+
+\section{Problem statement and research gap}
+Profiles that only state what a player says about themselves are hard for scouts, coaches and organisations to trust, and a padel player looking for a tournament partner has little evidence beyond a self-declared level. Chapter~2 shows that computer vision can supply positions, hit events and shot types in padel, and that sport science codes how rallies end as winners, forced errors and unforced errors, but these two kinds of evidence are not joined in public data. Commercial padel apps already advertise such statistics, though without independent class-level evaluation. The gap this project addresses is therefore a reproducible, honestly evaluated way to turn padel match video into rally-outcome counts and to use them, with explanations, inside a multi-sport professional platform.
+
+\section{Aim, objectives and research questions}
+\textbf{Aim.} To design, build and evaluate Masar, a multi-sport professional network whose AI layer adds evidence from padel match video and explained matching.
+
+\textbf{Objectives} (to be met by April 2027; Table~\ref{tab:smart}).
+
+\begin{table}[h]
+\centering\small
+\caption{SMART objectives}\label{tab:smart}
+\begin{tabular}{p{0.05\textwidth}p{0.5\textwidth}p{0.33\textwidth}}
+\toprule
+ & Objective & Measure \\
+\midrule
+O1 & Build the platform core: one account with several sport and role profiles, Explore, Opportunities, messaging, English and Arabic, by March 2027 & All core test cases pass \\
+O2 & Test usability with 8 to 10 sports users by March 2027 & SUS $\geq 68$; core tasks completed \\
+O3 & Test whether padel rally outcomes can be classified from structured features (Experiment 1) by January 2027 & Macro-F1 and log loss against dummy baselines, leave-one-match-out \\
+O4 & Build explained matching and compare it with filter-only search on seeded profiles by February 2027 & Precision@5 and nDCG@5; a reason on every result \\
+O5 & Build and score a staged pipeline from fixed-camera padel video to per-player counts (Experiment 2) by March 2027 & Score per stage and end to end \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Research questions.} The main question is: can AI-derived sports performance information improve talent discovery, partner discovery and professional matching in a multi-sport platform? It is split into four sub-questions.
+\begin{itemize}
+\item RQ1 (O3). Can padel rally outcomes (winner, forced error, unforced error) be classified from structured rally features better than baselines?
+\item RQ2 (O5). How accurately can a staged pipeline turn fixed-camera padel video into per-player outcome counts, and which stage costs the most accuracy?
+\item RQ3 (O4). Does explained matching that uses profile fields and AI-assessed evidence rank results better than filter-only search?
+\item RQ4 (O1, O2). Can sports users complete the core platform tasks, and how usable do they rate it?
+\end{itemize}
+
+\section{Value and beneficiaries}
+Players and coaches gain a professional identity that can include evidence, not only claims. Scouts, academies and clubs gain more efficient discovery with stated reasons for each recommendation. Padel players gain a way to find partners using videos and match evidence. For the research community, the project adds a transparent, class-level evaluation on a task where commercial claims are not independently evaluated in the sources reviewed. AI output is shown as ``AI assessed'' with confidence, never as verified.
+
+\section{Scope and deliverables}
+\textbf{In scope:} a working mobile prototype of the core platform; the padel rally-outcome experiment on two professional matches; the staged video pipeline for fixed-camera padel video; explained matching tested on synthetic profiles; a small usability study; and the dissertation. \textbf{Out of scope:} AI analysis for sports other than padel, analysis of arbitrary camera angles or amateur courts, payments, and real-world recruitment outcomes. Natural-language search is a stretch feature and is not a requirement. Deliverables are the prototype, the labelled rally set and experiment code (repository in Appendix~B), the evaluation results, and the dissertation.
+
+\section{Work packages and time plan}
+Seven work packages follow the project priorities (research definition and architecture first, then the padel proof of concept, matching, integration, evaluation and polish):
+WP1 research definition and portfolio; WP2 padel labelling and Experiment 1; WP3 platform architecture and core flows; WP4 explained matching; WP5 video pipeline (detection, rallies, shots); WP6 pipeline in the app and end-to-end test; WP7 evaluation (usability and matching) and dissertation. The Gantt chart is in Appendix~A. The ethics application is a dependency for the usability study (WP7).
