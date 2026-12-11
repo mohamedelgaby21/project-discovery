@@ -6,17 +6,17 @@
 \usepackage{calc,array,booktabs,longtable,caption,xcolor,graphicx,enumitem}
 \usepackage{cite}
 \usepackage{pgfgantt}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \usepackage{setspace}\onehalfspacing
 \setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
 % ---- student details (fill in) ----
-\newcommand{\studentname}{\todo{FULL NAME}}
-\newcommand{\studentid}{\todo{STUDENT ID}}
-\newcommand{\supervisor}{\todo{SUPERVISOR}}
-\newcommand{\ethicsno}{\todo{ETHICS APPLICATION NUMBER}}
-\newcommand{\repourl}{\todo{GITHUB URL}}
+\newcommand{\studentname}{Mohamed Elgaby}
+\newcommand{\studentid}{202300006}
+\newcommand{\supervisor}{Dr.\ Shereen Elbohy}
+\newcommand{\ethicsno}{Ref: 92}
+\newcommand{\repourl}{https://github.com/mohamedelgaby21/project-discovery}
 \renewcommand{\thetable}{\thechapter.\arabic{table}}
 \captionsetup{font=small,labelfont=bf}
 \renewcommand{\bibname}{References}
@@ -45,9 +45,9 @@ Submission date & 12 December 2026 \\
 \addcontentsline{toc}{chapter}{Declarations}
 \textbf{Declaration of originality.} I declare that this work is my own, except where sources are cited, and that it has not been submitted for any other assessment.
 
-\textbf{Statement of copyright.} The copyright of this portfolio belongs to the author. Third-party material (figures, data and quotations) is used with acknowledgement. The PadelTracker100 annotations used in this project are released under CC BY 4.0 and are cited.
+\textbf{Statement of copyright.} The copyright of this portfolio belongs to me. Third-party material (figures, data and quotations) is used with acknowledgement. The PadelTracker100 annotations used in this project are released under CC BY 4.0 and are cited.
 
-\textbf{Statement of ethical engagement.} I have considered the ethical implications of this project. The ethics application number is \ethicsno. No participant is recruited before approval is granted.
+\textbf{Statement of ethical engagement.} I have considered the ethical implications of this project. The ethics application (\ethicsno) has been approved. The usability study recruits participants only under the approved application, with informed consent.
 
 \vspace{1cm}
 Signed (electronic): \studentname \hfill Date: 12 December 2026
@@ -63,7 +63,7 @@ Signed (electronic): \studentname \hfill Date: 12 December 2026
 
 \chapter*{Use of Generative AI}
 \addcontentsline{toc}{chapter}{Use of Generative AI}
-Generative AI supported this work and did not replace the author's judgement. Every cited source was read by the author, and all labels were made by the author.
+Generative AI supported this work and did not replace my judgement. Every cited source was read by me, and all labels were made by me.
 
 \begin{small}
 \begin{longtable}{p{0.15\textwidth}p{0.2\textwidth}p{0.27\textwidth}p{0.28\textwidth}}
@@ -73,10 +73,10 @@ Generative AI supported this work and did not replace the author's judgement. Ev
 \midrule
 \endhead
 Claude (Anthropic) & Understanding & Explained concepts (macro-F1, log loss, SUS, leakage, pipeline stages) in simple language & Checked against the cited papers and the data \\
-Claude (Anthropic) & Methodology and planning & Helped draft and restructure the methodology, evaluation plan, risk register and slides from the author's decisions & Author read every sentence, corrected claims and removed anything unsupported \\
-Claude (Anthropic) & Data and code & Wrote the Excel annotation workbook and the Python script for Experiment 1 (scikit-learn) & Author annotated all rallies; results re-run and inspected; a bug was found and fixed; deviations (gradient boosting stand-in, no tuning) are declared in Section 3.5 \\
+Claude (Anthropic) & Methodology and planning & Helped draft and restructure the methodology, evaluation plan, risk register and slides from my decisions & I read every sentence, corrected claims and removed anything unsupported \\
+Claude (Anthropic) & Data and code & Wrote the Excel annotation workbook and the Python script for Experiment 1 (scikit-learn) & I annotated all rallies; results re-run and inspected; a bug was found and fixed; deviations (gradient boosting stand-in, no tuning) are declared in Section 3.5 \\
 Claude (Anthropic) & Formatting & Converted drafts to \LaTeX{} and built the Gantt chart & Compiled PDF checked page by page; citations checked against the bibliography \\
-\todo{AUTHOR TO CONFIRM: tools used for literature search and drafting Chapter 2} & Searching and writing & \todo{describe, or delete this row} & \todo{describe how each paper was read and checked} \\
+Claude (Anthropic) & Searching & Helped find candidate papers, datasets and product pages for the literature review & I opened each source (DOI or publisher page) to confirm it exists, and read the parts I cite; vendor pages are described as vendor claims \\
 \bottomrule
 \end{longtable}
 \end{small}
@@ -108,10 +108,11 @@ Draft plan, November 2026 to April 2027. If time runs short, the end-to-end test
 
 \chapter{GitHub Repository and Commit Evidence}
 Repository: \repourl\\[4pt]
-\todo{Insert screenshot of commit history here. Code itself is not included in this report.}
+Commit history of the repository (code itself is not included in this report):\\[6pt]
+\begin{center}\includegraphics[width=0.62\textwidth]{commits.png}\end{center}
 
 \chapter{Ethics Application Confirmation}
 Application number: \ethicsno\\
-Status: \todo{status, e.g. submitted / approved}\\[4pt]
-\todo{Insert ethics confirmation screenshot here.}
+Status: Approved (confirmation email from the Institutional Review Board, 19 November 2026)\\[6pt]
+\begin{center}\includegraphics[height=0.62\textheight]{ethics.png}\end{center}
 \end{document}
